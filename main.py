@@ -166,8 +166,8 @@ myslbekkrizovatka.Align("center", -200, 200)
 myslbekUlicky = Button(screen, 0, 0, 300, 80, "Temné uličky")
 myslbekUlicky.Align("center", 200, 200)
 
-ulickyStuparska = Button(screen, 0, 0, 300, 80, "Štuparská")
-ulickyStuparska.Align("center", -350, 200)
+ulickystupartska = Button(screen, 0, 0, 300, 80, "Štuparská")
+ulickystupartska.Align("center", -350, 200)
 ulickyStaromak = Button(screen, 0, 0, 300, 80, "Staromák")
 ulickyStaromak.Align("center", 0, 200)
 ulickyRepublika = Button(screen, 0, 0, 300, 80, "Nám. Republiky")
@@ -179,13 +179,13 @@ ulickyKostel.Align("center", 0, 300)
 ulickytemne = Button(screen, 0, 0, 300, 80, "Ztracené uličky")
 ulickytemne.Align("center", 350, 300)
 
-stuparskaUlicky = Button(screen, 0, 0, 300, 80, "Temné uličky")
-stuparskaUlicky.Align("center", 350, 200)
-stuparskaUcebna = Button(screen, 0, 0, 300, 80, "Učebna SH")
-stuparskaUcebna.Align("center", -350, 200)
+stupartskaUlicky = Button(screen, 0, 0, 300, 80, "Temné uličky")
+stupartskaUlicky.Align("center", 350, 200)
+stupartskaUcebna = Button(screen, 0, 0, 300, 80, "Učebna SH")
+stupartskaUcebna.Align("center", -350, 200)
 
-ucebnaStuparska = Button(screen, 0, 0, 300, 80, "Štuparská")
-ucebnaStuparska.Align("center", 0, 250)
+ucebnastupartska = Button(screen, 0, 0, 300, 80, "Štuparská")
+ucebnastupartska.Align("center", 0, 250)
 
 staromakOrloj = Button(screen, 0, 0, 300, 80, "Orloj")
 staromakOrloj.Align("center", -350, 200)
@@ -205,8 +205,8 @@ orlojPortal.Align("center", -350, 300)
 orlojStaromak = Button(screen, 0, 0, 300, 80, "Staroměstské náměstí")
 orlojStaromak.Align("center", 350, 200)
 
-portalStuparska = Button(screen, 0, 0, 300, 80, "Učebna SH")
-portalStuparska.Align("center", 0, 250)
+portalstupartska = Button(screen, 0, 0, 300, 80, "Učebna SH")
+portalstupartska.Align("center", 0, 250)
 portalPanska = Button(screen, 0, 0, 300, 80, "Panská")
 portalPanska.Align("center", 0, 250)
 
@@ -1170,7 +1170,7 @@ while running:
 
         case "Temneulicky":
             if(player.cont):
-                ulickyStuparska.isActive = True
+                ulickystupartska.isActive = True
                 ulickyKostel.isActive = True
                 ulickyMyslebek.isActive = True
                 ulickyRepublika.isActive = True
@@ -1181,7 +1181,7 @@ while running:
                 ulickyMyslebek.Draw()
                 ulickyRepublika.Draw()
                 ulickyStaromak.Draw()
-                ulickyStuparska.Draw()
+                ulickystupartska.Draw()
                 ulickytemne.Draw()
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
@@ -1193,8 +1193,8 @@ while running:
                         player.ChangeLevel("Republika")
                     if(HasClickedOnBtn(ulickyStaromak)):
                         player.ChangeLevel("Staromak")
-                    if(HasClickedOnBtn(ulickyStuparska)):
-                        player.ChangeLevel("Stuparska")
+                    if(HasClickedOnBtn(ulickystupartska)):
+                        player.ChangeLevel("stupartska")
                     if(HasClickedOnBtn(ulickytemne)):
                         player.ChangeLevel("Tenmnejsiulicky")
             else:
@@ -1689,16 +1689,16 @@ while running:
                 p3.Align("center", math.cos(53+i*0.04) * polomerOtocP, math.sin(i*.04)* polomerOtocP)
                 p3.Draw()
 
-                portalStuparska.isActive = True
-                portalStuparska.Draw()
+                portalstupartska.isActive = True
+                portalstupartska.Draw()
 
                 if (player.isic == True):
-                    portalStuparska.isActive = False
+                    portalstupartska.isActive = False
                     portalPanska.isActive = True
                     portalPanska.Draw()
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
-                    if(HasClickedOnBtn(portalStuparska)):
+                    if(HasClickedOnBtn(portalstupartska)):
                         player.ChangeLevel("UcebnaSH")
                     if(HasClickedOnBtn(portalPanska)):
                         player.ChangeLevel("Panska")
@@ -1742,24 +1742,24 @@ while running:
                     pygame.QUIT
                     gameOverBtn.clicked = False
 
-        case "Stuparska":
+        case "stupartska":
             if player.cont:
-                stupkaText = Text(screen, "jsi ve stuparsky, ale bohuzel jsou zavrene dvere", size = 50)
+                stupkaText = Text(screen, "jsi ve stuparstky, ale bohuzel jsou zavrene dvere", size = 50)
                 stupkaText.Align("center", 0, -150)
                 stupkaText.Draw()
 
-                stuparskaUlicky.isActive = True
-                stuparskaUcebna.isActive = True
+                stupartskaUlicky.isActive = True
+                stupartskaUcebna.isActive = True
 
-                stuparskaUcebna.isClickable = player.magickyPrach
+                stupartskaUcebna.isClickable = player.magickyPrach
 
-                stuparskaUlicky.Draw()
-                stuparskaUcebna.Draw()
+                stupartskaUlicky.Draw()
+                stupartskaUcebna.Draw()
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
-                    if(HasClickedOnBtn(stuparskaUlicky)):
+                    if(HasClickedOnBtn(stupartskaUlicky)):
                         player.ChangeLevel("Temneulicky")
-                    if(HasClickedOnBtn(stuparskaUcebna)):
+                    if(HasClickedOnBtn(stupartskaUcebna)):
                         player.ChangeLevel("UcebnaSH")
             
             else:
@@ -1785,12 +1785,12 @@ while running:
             player.magickyPrach = False
             player.isic = True
 
-            ucebnaStuparska.isActive = True
-            ucebnaStuparska.Draw()
+            ucebnastupartska.isActive = True
+            ucebnastupartska.Draw()
 
             if event.type == pygame.MOUSEBUTTONDOWN:
-                if(HasClickedOnBtn(ucebnaStuparska)):
-                    player.ChangeLevel("Stuparska")
+                if(HasClickedOnBtn(ucebnastupartska)):
+                    player.ChangeLevel("stupartska")
 
         case "RepublikaZmrzlina":
             if(player.cont):
