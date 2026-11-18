@@ -366,11 +366,7 @@ iluze = 1
 isic = False
 french = 1
 
-<<<<<<< HEAD
-player.gameState = "PrasnaBrana"
-=======
 player.gameState = "title"
->>>>>>> efcd150 (Update main.py)
 
 while running:
     
