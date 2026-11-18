@@ -329,16 +329,17 @@ maturita = Boss(screen, 50, 1.5, 'images/maturita.png', 0.5)
 maturita.Align("center", 200, -50)
 podPul = False
 podCtvrt = False
-quickTimeMat = Button(screen, 792, 500, 50, 50, "", textSize=15)
-wrongTimeMat = Button(screen, 219, 323, 50, 50, "", textSize=15)
-Quick2x = 616
-Wrong2x = 347
-Quick3x = 207
-Wrong3x = 396
-Quick2y = 100
-Wrong2y = 217
-Quick3y = 413
-Wrong3y = 322
+quickTimeMat = Button(screen, getRandomNumWithSpace(100, 1180, 420, 800), getRandomNumWithSpace(250, 700, 470, 600), 50, 50, "", textSize=15)
+wrongTimeMat = Button(screen, getRandomNumWithSpace(100, 1180, 420, 800), getRandomNumWithSpace(250, 700, 470, 600), 50, 50, "", textSize=15)
+Quick2x = getRandomNumWithSpace(100, 1180, 420, 800)
+Wrong2x = getRandomNumWithSpace(100, 1180, 420, 800)
+Quick3x = getRandomNumWithSpace(100, 1180, 420, 800)
+Wrong3x = getRandomNumWithSpace(100, 1180, 420, 800)
+
+Quick2y = getRandomNumWithSpace(250, 700, 470, 600)
+Wrong2y = getRandomNumWithSpace(250, 700, 470, 600)
+Quick3y = getRandomNumWithSpace(250, 700, 470, 600)
+Wrong3y = getRandomNumWithSpace(250, 700, 470, 600)
 
 
 TimerMat = Timer(screen, 500, 50, 5)
@@ -360,7 +361,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "PredCNB"
+player.gameState = "Maturita"
 
 while running:
     
@@ -379,8 +380,7 @@ while running:
     #pozadi        
     screen.fill("white")
     #vvvvvvvvv hra vvvvvvvvvvvvvvvvvvv
-    #TODO limit na healovani aby nemohl do nekonecna
-    #spravny nazvy textu
+
     if(player.healed < player.maxHeals):
         healBtn.isClickable = True
     else:

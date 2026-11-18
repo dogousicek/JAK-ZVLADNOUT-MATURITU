@@ -1,4 +1,5 @@
 import pygame
+import random
 
 class Button:
     def __init__(self, screen, posx: int, posy: int, width: int, height: int, text: str, color=(200, 200, 200), hoverColor=(170, 170, 170), font="Comic Sans MS", 
@@ -292,3 +293,9 @@ class Timer:
         self.going = True
         self.timeZero = 0
         self.started = False
+        
+def getRandomNumWithSpace(min:int, max:int, start:int, stop:int):
+    num = random.randrange(min, max ,1)
+    while (num >= start and num <= stop):
+        num = random.randrange(min, max ,1)
+    return num
