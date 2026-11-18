@@ -92,6 +92,12 @@ quick1 = Button(screen, random.randrange(100, 1180, 1), random.randrange(80, 500
 autoObrazek = Image(screen, 'images/auto.png', 0,0, 0.5)
 autoObrazek.Align("center", 400)
 
+prologAccept = Button(screen, 0, 0, 180, 80, "Accept")
+prologAccept.Align("center", -200, 170)
+prologReject = Button(screen, 0, 0, 180, 80, "Reject")
+prologReject.Align("center", 200, 170)
+prologPlus = False
+
 metroNamRep = Button(screen, 0, 0, 300, 80, "Nám. Republiky")
 metroNamRep.Align("center", -250, 200)
 metroVaclav = Button(screen, 0, 0, 300, 80, "Václavské náměstí")
@@ -360,7 +366,11 @@ iluze = 1
 isic = False
 french = 1
 
+<<<<<<< HEAD
 player.gameState = "PrasnaBrana"
+=======
+player.gameState = "title"
+>>>>>>> efcd150 (Update main.py)
 
 while running:
     
@@ -412,17 +422,56 @@ while running:
             
         case "prolog":
             #prolog text
-            prologtext = Text(screen, 'Prolog', size=30)
-            prologtext.Align("center", offsetY=-250)
+            prologtext = Text(screen, 'Je večer před maturitou a vůbec ses na ní neučil a místo toho si hrál Minecraft,', size=30)
+            prologtext.Align("center", offsetY=-325)
             prologtext.Draw()
-            
-            #btn a input
-            continueBtn.isActive = True
-            continueBtn.Draw()
+
+            prologtext = Text(screen, 'Tak ses rozhodl že půjdeš do hospody U Nejmenovatelného Čaroděje se opít.', size=30)
+            prologtext.Align("center", offsetY=-290)
+            prologtext.Draw()
+
+            prologtext = Text(screen, '...', size=30)
+            prologtext.Align("center", offsetY=-270)
+            prologtext.Draw()
+
+            prologtext = Text(screen, 'Po spustě drincích a stěžování ti barman nabídne tajnou fintu jak zvládnout maturitu', size=30)
+            prologtext.Align("center", offsetY=-235)
+            prologtext.Draw()
+
+            if(prologPlus == True):
+                prologtext = Text(screen, 'Po přijetí jeho nabídky ti přinese smažený sýr s hranolky a Magické (99%) pivo.', size=30)
+                prologtext.Align("center", offsetY=-185)
+                prologtext.Draw()
+
+                prologtext = Text(screen, '...', size=30)
+                prologtext.Align("center", offsetY=-165)
+                prologtext.Draw()
+
+                prologtext = Text(screen, 'Po snězení smažáku a vypití piva, jsi se úplně opilý rozhodl že už odejdeš, bohužel', size=30)
+                prologtext.Align("center", offsetY=-130)
+                prologtext.Draw()
+
+                prologtext = Text(screen, 'jsi tak opilý že zakopneš a spadneš do metra kde se propadneš do temné strany Prahy.', size=30)
+                prologtext.Align("center", offsetY=-95)
+                prologtext.Draw()
+
+                prologAccept.isActive = False
+                prologReject.isActive = False
+                continueBtn.isActive = True
+                continueBtn.Draw()
+            else:
+                prologAccept.isActive = True
+                prologReject.isActive = True
+                prologAccept.Draw()
+                prologReject.Draw()
             
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if(HasClickedOnBtn(continueBtn)):
                     player.ChangeLevel("Metro")
+                if(HasClickedOnBtn(prologReject)):
+                    player.ChangeLevel("Konec")
+                if(HasClickedOnBtn(prologAccept)):
+                    prologPlus = True
 
         case "Metro":
             metroText = Text(screen, 'metro', 50, 50,size=50)
@@ -1395,13 +1444,13 @@ while running:
                             
                     case 100:
                         french5.play()
-                        odpoved = Text(screen, "(Neuvěřitelné, ty jsi správně odpověděl na všechny moje otázky!?)")
-                        odpoved.Align("center", offsetY = -200)
+                        odpoved = Text(screen, "(Neuvěřitelné, ty jsi správně odpověděl na všechny moje otázky!?)", size = 35)
+                        odpoved.Align("center", offsetY = -300)
                         odpoved.Draw()
 
-                        odpovedi = Text(screen, "(Jako odměnu tě nechám si kousnout mé bagety)", size = 50)
-                        odpovedi.Align("center", offsetY = -300)
-                        odpovedi.Draw
+                        odpovedi = Text(screen, "(Jako odměnu tě nechám si kousnout mé bagety)", size = 35)
+                        odpovedi.Align("center", offsetY = -250)
+                        odpovedi.Draw()
 
                         player.healthBuffs.update({"Bageta":(+10, 'images/bageta.png', -40, 100, 0.3)})
 
