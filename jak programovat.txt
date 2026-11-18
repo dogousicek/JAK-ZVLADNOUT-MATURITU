@@ -1,0 +1,62 @@
+Vytvareni objektu:
+
+obrazky:
+[jmeno] = Image(screen, '[cesta k obrazku]', souradniceX, souradniceY, velikostObrazku(0-1, desetiny cisla)) -- souradnice jsou levyho horniho rohu
+
+[jmeno].draw() -zobrazeni v okne
+[jmeno].Align("center", offsetX, offsetY)   --odsazeni je relativně ke stredu okna, kam se zarovnava
+                                            --odsazeni nemusis zadavat a bude to 0, nebo muzes zadat postupne x, y 
+                                            nebo na preskacku kdyz udelas offsetX=[cislo] a offsetY=[cislo]   <== plati i pro ostatni v jinych funkcich!!!
+
+
+zvuk:
+[jmeno] = Music('[cesta k souboru]')
+[jmeno].play()  --prehraje / zacne prehavat
+[jemno].stop()  --ukonci
+
+text:
+[jmeno] = Text(screen, "[co ches napsat]", souradniceX, souradniceY)  -- souradnice jsou levyho horniho rohu obdelniku kolem textu
+                    dalsi nepovinne: font="[nazev systemoveho fontu]"   -zmena fontu textu                  zaklad je "Comic Sans MS"
+                                     size=[cislo]   -velikost pisma                                         zaklad 20
+                                     color=(r,g,b)  -barva pisma                                            zaklad cerna
+                                     isActive=[boolean]     -jestli je videt                                zaklad True
+
+[jmeno].draw() -zobrazeni v okne
+[jmeno].Align("center", offsetX, offsetY)   --odsazeni je relativně ke stredu okna, kam se zarovnava
+
+
+tlacitko:
+[jmeno] = Button(screen, souradniceX, souradniceY, sirka, vyska, "[text zarovnany na stred tlacitka]")
+                    dalsi nepovinne: color=(r,g,b) -barva tlacitka kdyz na nem nejsi kurzorem               zaklad (200, 200, 200)
+                                     hoverColor=(r,g,b) -barva kdyz jsi na nem kurzorem                     zaklad (170, 170, 170)
+                                     unClickableColor=(r,g,b)   -varba tlacitka pokud na nej nejde kliknout zaklad (70, 70, 70)
+                                     font="[nazev systemoveho fontu]"   -zmena fontu textu na tlacitku      zaklad je "Comic Sans MS"
+                                     textSize=[cislo]   -velikost textu                                     zaklad 20
+                                     textColor=(r,g,b)  -zkus hadat                                         zaklad (0,0,0)
+                                     isActive=[boolean] -jestli je tlacitko videt                           zaklad True
+                                     isClickable=[boolean] -jestli jde na tlacitko kliknout                 zaklad True
+
+[jmeno].draw() -zobrazeni v okne
+[jmeno].Align("center", offsetX, offsetY)   --odsazeni je relativně ke stredu okna, kam se zarovnava
+
+    zjisteni jestli bylo tlacitko zmacknuto:
+
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        if(HasClickedOnBtn([jmeno])):
+            [tvuj kod ktery se spusti]
+
+    if event.type == pygame.MOUSEBUTTONUP:
+        [jmeno].clicked = False
+
+
+pridavani itemu:
+
+player.dmgBuffs.update({"nazev":(cislo, 'path k obrazku', pozicex vuci hraci, pozice y vuci hraci, velikost)})
+player.healthBuffs.update({"nazev":(cislo, 'path k obrazku', pozicex vuci hraci, pozice y vuci hraci, velikost)})
+player.armor.update({"nazev":(cislo, 'path k obrazku', pozicex vuci hraci, pozice y vuci hraci, velikost)})
+
+odebirani itemu: 
+player.dmgBuffs.pop("nazev")
+player.healthBuffs.pop("nazev")
+player.armor.pop("nazev")
+
