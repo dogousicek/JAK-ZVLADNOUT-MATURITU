@@ -61,8 +61,6 @@ slevovyKral.Align("center", 200, -50)
 hugo = Boss(screen, 50, 1.5, 'images/hugo.png', 0.6)
 hugo.Align("center", 200, -50)
 
-
-
 #obrazky
 john = Image(screen, 'images/John.png', 700, 200, 0.5)
 stenly = Image(screen, 'images/stenly.png', 850, 120, 0.4)
@@ -176,9 +174,9 @@ ulickytemne = Button(screen, 0, 0, 300, 80, "Ztracené uličky")
 ulickytemne.Align("center", 350, 300)
 
 stuparskaUlicky = Button(screen, 0, 0, 300, 80, "Temné uličky")
-stuparskaUlicky.Align("center", 250, 200)
+stuparskaUlicky.Align("center", 350, 200)
 stuparskaUcebna = Button(screen, 0, 0, 300, 80, "Učebna SH")
-stuparskaUcebna.Align("center", -250, 200)
+stuparskaUcebna.Align("center", -350, 200)
 
 ucebnaStuparska = Button(screen, 0, 0, 300, 80, "Štuparská")
 ucebnaStuparska.Align("center", 0, 250)
@@ -362,7 +360,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "Maturita"
+player.gameState = "PrasnaBrana"
 
 while running:
     
@@ -1700,23 +1698,36 @@ while running:
                     gameOverBtn.clicked = False
 
         case "Stuparska":
-            stupkaText = Text(screen, "jsi ve stuparsky, ale bohuzel jsou zavrene dvere", size = 50)
-            stupkaText.Align("center", 0, -150)
-            stupkaText.Draw()
+            if player.cont:
+                stupkaText = Text(screen, "jsi ve stuparsky, ale bohuzel jsou zavrene dvere", size = 50)
+                stupkaText.Align("center", 0, -150)
+                stupkaText.Draw()
 
-            stuparskaUlicky.isActive = True
-            stuparskaUcebna.isActive = True
+                stuparskaUlicky.isActive = True
+                stuparskaUcebna.isActive = True
 
-            stuparskaUcebna.isClickable = player.magickyPrach
+                stuparskaUcebna.isClickable = player.magickyPrach
 
-            stuparskaUlicky.Draw()
-            stuparskaUcebna.Draw()
+                stuparskaUlicky.Draw()
+                stuparskaUcebna.Draw()
 
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                if(HasClickedOnBtn(stuparskaUlicky, changeClicked = True)):
-                    player.ChangeLevel("Temneulicky")
-                if(HasClickedOnBtn(stuparskaUcebna, changeClicked = True)):
-                    player.ChangeLevel("UcebnaSH")
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if(HasClickedOnBtn(stuparskaUlicky)):
+                        player.ChangeLevel("Temneulicky")
+                    if(HasClickedOnBtn(stuparskaUcebna)):
+                        player.ChangeLevel("UcebnaSH")
+            
+            else:
+                popisStupka = Text(screen, "popis Stupky")
+                popisStupka.Align("center", offsetY=-300)
+                popisStupka.Draw()
+                
+                continueBtn.isActive = True
+                continueBtn.Draw()
+                
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if(HasClickedOnBtn(continueBtn)):
+                        player.cont = True
 
         case "UcebnaSH":
             ucebnaText = Text(screen, "V učebně SH jsi uvnitř mikrovlnky našel svojí ISIS kartu", size = 40)
@@ -1732,8 +1743,8 @@ while running:
             ucebnaStuparska.isActive = True
             ucebnaStuparska.Draw()
 
-            if event.type == pygame.MOUSEBUTTONUP:
-                if(HasClickedOnBtn(ucebnaStuparska, changeClicked = True)):
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if(HasClickedOnBtn(ucebnaStuparska)):
                     player.ChangeLevel("Stuparska")
 
         case "RepublikaZmrzlina":
