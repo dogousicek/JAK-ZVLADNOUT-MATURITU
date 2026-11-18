@@ -25,7 +25,7 @@ PirateMetal = Music('sound/DrunkenSailor.ogg')
 MedievalMusic = Music('sound/Medieval.ogg')
 WizBackground = Music('sound/wizBackground.ogg')
 VyhraMusic = Music('sound/StillAlive.ogg')
-MatuMusic = Music('sound/Halloween.ogg')
+Halloween = Music('sound/Halloween.ogg')
 
 FrenchMusic = Music('sound/FrenchMusic.ogg')
 french1 = Music('sound/french1.ogg', False, 1)
