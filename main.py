@@ -25,6 +25,7 @@ PirateMetal = Music('sound/DrunkenSailor.ogg')
 MedievalMusic = Music('sound/Medieval.ogg')
 WizBackground = Music('sound/wizBackground.ogg')
 VyhraMusic = Music('sound/StillAlive.ogg')
+MatuMusic = Music('sound/Halloween.ogg')
 
 FrenchMusic = Music('sound/FrenchMusic.ogg')
 french1 = Music('sound/french1.ogg', False, 1)
@@ -2646,6 +2647,8 @@ while running:
                         player.cont = True
         
         case "Maturita":
+            FunnyMusic.stop()
+            Halloween.play()
             if player.cont:
                 if(maturita.health > (0.5 * maturita.maxHealth)):
                     player.Draw()
