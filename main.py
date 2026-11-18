@@ -176,7 +176,7 @@ ulickytemne.Align("center", 350, 300)
 
 stuparskaUlicky = Button(screen, 0, 0, 300, 80, "Temné uličky")
 stuparskaUlicky.Align("center", 250, 200)
-stuparskaUcebna = Button(screen, 0, 0, 300, 80, "učebna SH")
+stuparskaUcebna = Button(screen, 0, 0, 300, 80, "Učebna SH")
 stuparskaUcebna.Align("center", -250, 200)
 
 ucebnaStuparska = Button(screen, 0, 0, 300, 80, "Štuparská")
@@ -202,6 +202,8 @@ orlojStaromak.Align("center", 350, 200)
 
 portalStuparska = Button(screen, 0, 0, 300, 80, "Učebna SH")
 portalStuparska.Align("center", 0, 250)
+portalPanska = Button(screen, 0, 0, 300, 80, "Panská")
+portalPanska.Align("center", 0, 250)
 
 wizard = Image(screen, 'images/wizard.png', 0, 0, 0.5)
 s1 = Image(screen, 'images/s3.png', 0, 0, 1)
@@ -339,7 +341,7 @@ Quick3y = 413
 Wrong3y = 322
 
 
-TimerMat = Timer(screen, 500, 50, 10)
+TimerMat = Timer(screen, 500, 50, 5)
 TimerMat.Align("center", 0, -350)
 odpovedA = Button(screen, 0, 0, 300, 80, "")
 odpovedA.Align("center", -350, 300)
@@ -358,7 +360,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "title"
+player.gameState = "PredCNB"
 
 while running:
     
@@ -1646,9 +1648,16 @@ while running:
                 portalStuparska.isActive = True
                 portalStuparska.Draw()
 
+                if (player.isic == True):
+                    portalStuparska.isActive = False
+                    portalPanska.isActive = True
+                    portalPanska.Draw()
+
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if(HasClickedOnBtn(portalStuparska)):
                         player.ChangeLevel("UcebnaSH")
+                    if(HasClickedOnBtn(portalPanska)):
+                        player.ChangeLevel("Panska")
             else:
                 popisCNB = Text(screen, "popis Portalu")
                 popisCNB.Align("center", offsetY=-300)
@@ -1884,7 +1893,7 @@ while running:
                         bankaVyhra.Draw()
                         
                         player.stoMil = True
-                        player.dmgBuffs.update({"stoMil":(-5, 'images/100M.png', 50, 160, 0.1)})
+                        player.dmgBuffs.update({"stoMil":(-5, 'images/100M.png', 50, 160, 0.2)})
                         
                         bankaVyhra = Text(screen, "(-5 dmg, protože je těžký. Čekáš, že to má výhody?)", size=25)
                         bankaVyhra.Align("center", offsetY = -230)
