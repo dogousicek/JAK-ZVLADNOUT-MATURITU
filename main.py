@@ -358,7 +358,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "PrasnaBrana"
+player.gameState = "title"
 
 while running:
     
