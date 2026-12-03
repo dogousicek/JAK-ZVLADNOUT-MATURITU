@@ -231,7 +231,7 @@ class Image:
         
         
 class Timer:
-    def __init__(self, screen, width, height, maxTime=10, color=(0, 255, 0), pozadi=(100,100,100), posx=0, posy=0,):
+    def __init__(self, screen, width, height, maxTime=10, color=(0, 255, 0), pozadi=(100,100,100), posx=0, posy=0):
         self.screen = screen
         self.color = color
         self.pozadi = pozadi

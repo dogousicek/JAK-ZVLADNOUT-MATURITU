@@ -1,5 +1,10 @@
 Vytvareni objektu:
 
+obecně všechny objekty s grafickým prvkem lze posunout .Align("X", offsetX, offsetY); kde X = "center", "leftDown", "leftup", "rightDown", "rightUp"
+u všech grafických objektu se musi dat .isActive = True než se mohou začít používat!!!!!!!!!!
+
+screen = pygame.display.set_mode((screenWidth, screenHeight))
+
 obrazky:
 [jmeno] = Image(screen, '[cesta k obrazku]', souradniceX, souradniceY, velikostObrazku(0-1, desetiny cisla)) -- souradnice jsou levyho horniho rohu
 
@@ -7,19 +12,23 @@ obrazky:
 [jmeno].Align("center", offsetX, offsetY)   --odsazeni je relativně ke stredu okna, kam se zarovnava
                                             --odsazeni nemusis zadavat a bude to 0, nebo muzes zadat postupne x, y 
                                             nebo na preskacku kdyz udelas offsetX=[cislo] a offsetY=[cislo]   <== plati i pro ostatni v jinych funkcich!!!
-
+[jmeno].Move(changeX, changeY)  -KAZDY FRAME se pohne od dx a dy, vhodne pro nejaky animace
+    nepovinne: move [bool] zaklad = True, kdyz bude False nebude se hybat
 
 zvuk:
 [jmeno] = Music('[cesta k souboru]')
+        nepovinne   loop      opakovani                                 zaklad = True
+                    channel   kanal pro treba vice soundtracku naraz    zaklad = 0
+                    volume    hlasitost <0;1> puvodniho zdroje          zaklad = 1
 [jmeno].play()  --prehraje / zacne prehavat
 [jemno].stop()  --ukonci
 
 text:
 [jmeno] = Text(screen, "[co ches napsat]", souradniceX, souradniceY)  -- souradnice jsou levyho horniho rohu obdelniku kolem textu
-                    dalsi nepovinne: font="[nazev systemoveho fontu]"   -zmena fontu textu                  zaklad je "Comic Sans MS"
-                                     size=[cislo]   -velikost pisma                                         zaklad 20
-                                     color=(r,g,b)  -barva pisma                                            zaklad cerna
-                                     isActive=[boolean]     -jestli je videt                                zaklad True
+                    dalsi nepovinne: font="[nazev systemoveho fontu]"   -zmena fontu textu            zaklad je "Comic Sans MS"
+                                     size=[cislo]                       -velikost pisma               zaklad 20
+                                     color=(r,g,b)                      -barva pisma                  zaklad cerna
+                                     isActive=[boolean]                 -jestli je videt              zaklad True
 
 [jmeno].draw() -zobrazeni v okne
 [jmeno].Align("center", offsetX, offsetY)   --odsazeni je relativně ke stredu okna, kam se zarovnava
@@ -27,14 +36,14 @@ text:
 
 tlacitko:
 [jmeno] = Button(screen, souradniceX, souradniceY, sirka, vyska, "[text zarovnany na stred tlacitka]")
-                    dalsi nepovinne: color=(r,g,b) -barva tlacitka kdyz na nem nejsi kurzorem               zaklad (200, 200, 200)
-                                     hoverColor=(r,g,b) -barva kdyz jsi na nem kurzorem                     zaklad (170, 170, 170)
-                                     unClickableColor=(r,g,b)   -varba tlacitka pokud na nej nejde kliknout zaklad (70, 70, 70)
-                                     font="[nazev systemoveho fontu]"   -zmena fontu textu na tlacitku      zaklad je "Comic Sans MS"
-                                     textSize=[cislo]   -velikost textu                                     zaklad 20
-                                     textColor=(r,g,b)  -zkus hadat                                         zaklad (0,0,0)
-                                     isActive=[boolean] -jestli je tlacitko videt                           zaklad True
-                                     isClickable=[boolean] -jestli jde na tlacitko kliknout                 zaklad True
+                    dalsi nepovinne: color=(r,g,b)                      -barva tlacitka kdyz na nem nejsi kurzorem          zaklad (200, 200, 200)
+                                     hoverColor=(r,g,b)                 -barva kdyz jsi na nem kurzorem                     zaklad (170, 170, 170)
+                                     unClickableColor=(r,g,b)           -varba tlacitka pokud na nej nejde kliknout         zaklad (70, 70, 70)
+                                     font="[nazev systemoveho fontu]"   -zmena fontu textu na tlacitku                      zaklad je "Comic Sans MS"
+                                     textSize=[cislo]                   -velikost textu                                     zaklad 20
+                                     textColor=(r,g,b)                  -zkus hadat                                         zaklad (0,0,0)
+                                     isActive=[boolean]                 -jestli je tlacitko videt                           zaklad True
+                                     isClickable=[boolean]              -jestli jde na tlacitko kliknout                    zaklad True
 
 [jmeno].draw() -zobrazeni v okne
 [jmeno].Align("center", offsetX, offsetY)   --odsazeni je relativně ke stredu okna, kam se zarovnava
@@ -45,10 +54,43 @@ tlacitko:
         if(HasClickedOnBtn([jmeno])):
             [tvuj kod ktery se spusti]
 
-    if event.type == pygame.MOUSEBUTTONUP:
+    nebo pokud chces mit napr. boss fight kde budou stejny tri tlacitka na stejnym miste a budes na ne chtit kliknout jenom jednou tak:
+    
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        if(HasClickedOnBtn([jmeno]), False, True):  - Tady False zmeni jestli se tlacitko deaktivuje a True jestli vezme jenom jedno kliknuti
+            [tvuj kod ktery se spusti]              - POZOR muzes se porad prokliknout na dalsi tlacitko pokud tam bude
+
+    
+    if event.type == pygame.MOUSEBUTTONUP:  - <- bez tohohole ifu s tim .clicked = Flase nebudes to tlacitko moct zmacnknout znovu
         [jmeno].clicked = False
+        [nebo sem - tvuj kod ktery se spusti]  (podle poziti, zkus a uvidis :D)
 
 
+Timer:
+[jmeno] = Timer(screen, šířka, výška, maxTime, color, pozadi, posx=0, posy=0)
+                povinne na vyplněni je jen sirka a vyksa
+                        maxTime je cas timeru                             default = 10spři frameratu 60fps (nikdo nepozna ze je to jenom 60)
+                        color je barva ty casti ktera se posouva          default = zelena
+                        pozadi je barva pozadi                            default = takova seda idk
+                        posx a posy jsou souradnice levyho horniho rohu   default = 0, 0 (doporucuju tohle premistovat pres .Align)
+
+[jmeno].Draw(timeZero, time) vykresli, je potreba tomu dat cas, staci udelat globalni poromenou ke ktery se s kazdou iteraci loopu bude pricitat jedna a dat tam do obou tu samou
+[jmeno].Align() zarovnani (navod nahore)
+
+jmeno.ConditionMet() zmeni atribut .going na False a .passed na True
+[jmeno].Reset() zmeni atribut .going na True a .passed na False a vyresetuje timeZero, takze lze pouzit ten timer znovu na dalsi veci
+
+atributy pro timer
+.started = bool 
+.going = bool
+.failed = bool
+.passed = bool
+
+
+Funkce na random int bez intervalu uprostred
+getRandomNumWithSpace(min:int, max:int, start:int, stop:int)    -asi chapem takhle ne?
+
+VVVVVVVVVVVVVVVV TOHLE VAS NEZAJIMA VVVVVVVVVVVV
 pridavani itemu:
 
 player.dmgBuffs.update({"nazev":(cislo, 'path k obrazku', pozicex vuci hraci, pozice y vuci hraci, velikost)})
