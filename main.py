@@ -1303,7 +1303,7 @@ while running:
                         frenchTimer.Draw(i, i)
                         
                         frenchA.isActive = True
-                        frenchA.text = "Qui"
+                        frenchA.text = "Oui"
                         frenchA.Draw()
                         frenchB.text = "We"
                         frenchB.isActive = True
@@ -1332,7 +1332,7 @@ while running:
                     
                     case 5:
                         french25.play()
-                        odpoved = Text(screen, "Qui (to je správná odpověď)", size = 50)
+                        odpoved = Text(screen, "Oui (to je správná odpověď)", size = 50)
                         odpoved.Align("center", offsetY = -300)
                         odpoved.Draw
 
