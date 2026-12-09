@@ -1636,6 +1636,8 @@ while running:
                         player.ChangeLevel("WizLost")
                     if(HasClickedOnBtn(orlojStaromak)):
                         player.ChangeLevel("Staromak")
+                        WizBackground.stop()
+                        FunnyMusic.play()
                     if(HasClickedOnBtn(orlojPortal)):
                         player.ChangeLevel("Portal")
 
@@ -1700,8 +1702,12 @@ while running:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if(HasClickedOnBtn(portalstupartska)):
                         player.ChangeLevel("UcebnaSH")
+                        WizBackground.stop()
+                        FunnyMusic.play()
                     if(HasClickedOnBtn(portalPanska)):
                         player.ChangeLevel("Panska")
+                        WizBackground.stop()
+                        FunnyMusic.play()
             else:
                 popisCNB = Text(screen, "popis Portalu")
                 popisCNB.Align("center", offsetY=-300)
