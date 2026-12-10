@@ -1363,7 +1363,7 @@ while running:
                         zpetBtn.Draw()
                         
                         if event.type == pygame.MOUSEBUTTONDOWN:
-                            if(HasClickedOnBtn(zpetBtn, changeClicked=True)):
+                            if(HasClickedOnBtn(zpetBtn)):
                                 french += 5
                                 zpetBtn.text = "Zpět"
                         
@@ -1417,7 +1417,7 @@ while running:
                         zpetBtn.Draw()
                         
                         if event.type == pygame.MOUSEBUTTONDOWN:
-                            if(HasClickedOnBtn(zpetBtn, changeClicked=True)):
+                            if(HasClickedOnBtn(zpetBtn)):
                                 french += 5
                                 zpetBtn.text = "Zpět"
                         
@@ -2143,10 +2143,12 @@ while running:
                         vysledek.Draw()
                         
                         player.healthBuffs.update({"ZelenyCrytlistek":(0, 'images/luck.png', 35, 60, 0.1)})
+                        player.Align("center", -400)
                         player.Draw()
                         vysledek = Text(screen, "Dostáváš čtyřlístek. (+10 luck)")
                         vysledek.Align("center", offsetY=-250)
                         vysledek.Draw()
+                        player.Align("center", -200)
                         
                     else: 
                         vysledek = Text(screen, "Škoda vsadil jsi špatně")
