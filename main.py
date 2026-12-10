@@ -346,7 +346,6 @@ Wrong2y = getRandomNumWithSpace(250, 700, 470, 600)
 Quick3y = getRandomNumWithSpace(250, 700, 470, 600)
 Wrong3y = getRandomNumWithSpace(250, 700, 470, 600)
 
-
 TimerMat = Timer(screen, 500, 50, 5)
 TimerMat.Align("center", 0, -350)
 odpovedA = Button(screen, 0, 0, 300, 80, "")
@@ -358,8 +357,12 @@ odpovedC.Align("center", 350, 300)
 otazka = 0
 spravneOdpovedi = 0
 
-
 gameOverBtn = Button(screen, 0, 0, 200, 100, "Zavřít hru", textSize=40)
+
+Mapa = Image(screen, 'images/mapa.png', 0, 0, 1)
+lastLevel = ""
+hasMapOpen = False
+pressingM = False
 
 i = 0
 iluze = 1
@@ -380,7 +383,24 @@ while running:
             pygame.font.quit()
             pygame.mixer.quit()
             pygame.quit()
+        
+    keyboardInput = pygame.key.get_pressed()
+    if keyboardInput is not None:
+        if keyboardInput[pygame.K_m]:
             
+            if not pressingM:
+                print("M")
+                if not hasMapOpen:
+                    lastLevel = player.gameState
+                    player.ChangeLevel("mapa")
+                else:
+                    player.gameState = lastLevel
+                hasMapOpen = not hasMapOpen
+
+            pressingM = True
+        else: 
+            pressingM = False
+
             
     #pozadi        
     screen.fill("white")
@@ -393,6 +413,9 @@ while running:
 
     escapeBtn.text = 'Escape ' + "(" + str(player.luck) + "%)"
     match(player.gameState):
+        case "mapa":
+            Mapa.Draw()
+
         case "title":
             #tocici se kun
             polomer = 250
