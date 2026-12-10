@@ -389,7 +389,6 @@ while running:
         if keyboardInput[pygame.K_m]:
             
             if not pressingM:
-                print("M")
                 if not hasMapOpen:
                     lastLevel = player.gameState
                     player.ChangeLevel("mapa")
