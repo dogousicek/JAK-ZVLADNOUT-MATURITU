@@ -369,7 +369,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "title"
+player.gameState = "Staromak"
 
 while running:
     
@@ -1356,7 +1356,7 @@ while running:
                         french25.play()
                         odpoved = Text(screen, "Oui (to je správná odpověď)", size = 50)
                         odpoved.Align("center", offsetY = -300)
-                        odpoved.Draw
+                        odpoved.Draw()
 
                         zpetBtn.isActive = True
                         zpetBtn.text = "Dál"
@@ -1410,7 +1410,7 @@ while running:
                         french25.play()
                         odpoved = Text(screen, "Qui (to je správná odpověď)", size = 50)
                         odpoved.Align("center", offsetY = -300)
-                        odpoved.Draw
+                        odpoved.Draw()
 
                         zpetBtn.isActive = True
                         zpetBtn.text = "Dál"
