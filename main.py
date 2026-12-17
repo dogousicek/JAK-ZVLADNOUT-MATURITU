@@ -201,9 +201,11 @@ orlojTalk.Align("center", -350, 200)
 orlojAttack = Button(screen, 0, 0, 300, 80, "Attack")
 orlojAttack.Align("center", 0, 200)
 orlojPortal = Button(screen, 0, 0, 300, 80, "Portal")
-orlojPortal.Align("center", -350, 300)
+orlojPortal.Align("center", 0, 300)
 orlojStaromak = Button(screen, 0, 0, 300, 80, "Staroměstské náměstí")
 orlojStaromak.Align("center", 350, 200)
+orlojLore = Button(screen, 0, 0, 300, 80, "Lore dump")
+orlojLore.Align("center", -350, 300)
 
 portalstupartska = Button(screen, 0, 0, 300, 80, "Učebna SH")
 portalstupartska.Align("center", 0, 250)
@@ -369,7 +371,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "Staromak"
+player.gameState = "Metro"
 
 while running:
     
@@ -543,9 +545,21 @@ while running:
                         player.ChangeLevel("Metro")
                         
             else:
-                popisVaclavaku = Text(screen, "popis vaclavaku")
+                popisVaclavaku = Text(screen, 'Dorazil si na Václavák', size = 70)
                 popisVaclavaku.Align("center", offsetY=-300)
                 popisVaclavaku.Draw()
+
+                popisVaclavaku2 = Text(screen,  'Jedno z hlavních náměstí v Praze.', size = 30)
+                popisVaclavaku2.Align("center", offsetY = -220)
+                popisVaclavaku2.Draw()
+
+                popisVaclavaku3 = Text(screen, 'Jedná se o 750 m dlouhý a 60 m široký bulvár půdorysu protáhlého obdélníku,')
+                popisVaclavaku3.Align("center", offsetY = -180)
+                popisVaclavaku3.Draw()
+
+                popisVaclavaku3 = Text(screen, 'který se svažuje od Národního muzea k metru.')
+                popisVaclavaku3.Align("center", offsetY = -140)
+                popisVaclavaku3.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1009,9 +1023,29 @@ while running:
                     if(HasClickedOnBtn(republikazmrzlina)):
                         player.ChangeLevel("RepublikaZmrzlina")
             else:
-                popisVaclavaku = Text(screen, "popis republiky")
+                popisVaclavaku = Text(screen, 'Dorazil si na Náměstí Republiky', size = 70)
                 popisVaclavaku.Align("center", offsetY=-300)
                 popisVaclavaku.Draw()
+
+                popisRepublik = Text(screen, 'Vzniklo ve 14. století při hradbách na rozhraní Starého a Nového Města.')
+                popisRepublik.Align("center", offsetY= -220)
+                popisRepublik.Draw()
+
+                popisRepublik = Text(screen, 'Od samého počátku se spíše než o náměstí jednalo o rušnou křižovatku.')
+                popisRepublik.Align("center", offsetY= -180)
+                popisRepublik.Draw()
+
+                popisRepublik = Text(screen, 'Klíčovou roli mělo náměstí sehrát v plánech válečné nacistické přestavby Prahy.')
+                popisRepublik.Align("center", offsetY= -140)
+                popisRepublik.Draw()
+
+                popisRepublik = Text(screen, 'Měla začínat monumentální reprezentativní třída, která by to spojila s prostorem pod Vítkovem,', size = 28)
+                popisRepublik.Align("center", offsetY= -100)
+                popisRepublik.Draw()
+
+                popisRepublik = Text(screen, 'ale megalomanskýcé plány nebyly realizovány.')
+                popisRepublik.Align("center", offsetY = -60)
+                popisRepublik.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1631,6 +1665,7 @@ while running:
                 orlojTalk.isActive = True
                 orlojAttack.isActive = True
                 orlojStaromak.isActive = True
+                orlojLore.isActive = True
 
                 orlojTalk.isClickable = player.stoMil
 
@@ -1662,11 +1697,14 @@ while running:
                         FunnyMusic.play()
                     if(HasClickedOnBtn(orlojPortal)):
                         player.ChangeLevel("Portal")
+                    if(HasClickedOnBtn(orlojLore)):
+                        player.ChangeLevel("Lore")
 
                 orlojTalk.Draw()
                 orlojAttack.Draw()
                 orlojStaromak.Draw()
                 orlojPortal.Draw()
+                orlojLore.Draw()
 
             else:
                 popisOrloj = Text(screen, "popis orloje")
