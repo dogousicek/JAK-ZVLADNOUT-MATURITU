@@ -21,4 +21,4 @@ Spusťte main.py
 
 ## Licence
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](https://github.com/dogousicek/JAK-ZVLADNOUT-MATURITU/blob/main/LICENSE)
