@@ -1,6 +1,6 @@
 # JAK ZVLÁDNOUT MATURITU
 
-Hra, kterou jsme vytvorřili jako náš projekt na seminář z programování.
+Hra, kterou jsme vytvořili jako náš projekt na seminář z programování.
 
 ## Dependencies
 
