@@ -52,7 +52,7 @@ banker.Align("center", 400, -50)
 pirat = Boss(screen, 50, 1.5, 'images/pirat.png', 0.6)
 pirat.Align("center", 200, -50)
 
-knight = Boss(screen, 50, 1.5, 'images/knight.png', 0.6)
+knight = Boss(screen, 50, 1.5, 'images/knightLeg0.png', 0.6)
 knight.Align("center", 200, -50)
 
 slevovyKral = Boss(screen, 50, 1.5, 'images/kral.png', 0.6)
@@ -204,8 +204,6 @@ orlojPortal = Button(screen, 0, 0, 300, 80, "Portal")
 orlojPortal.Align("center", 0, 300)
 orlojStaromak = Button(screen, 0, 0, 300, 80, "Staroměstské náměstí")
 orlojStaromak.Align("center", 350, 200)
-orlojLore = Button(screen, 0, 0, 300, 80, "Lore dump")
-orlojLore.Align("center", -350, 300)
 
 portalstupartska = Button(screen, 0, 0, 300, 80, "Učebna SH")
 portalstupartska.Align("center", 0, 250)
@@ -264,7 +262,7 @@ prikopCasino = Button(screen, 0, 0, 300, 80, "Casino")
 prikopCasino.Align("center", -350, 200)
 prikopUlice = Button(screen, 0, 0, 300, 80, "Velká ulice")
 prikopUlice.Align("center", 0, 200)
-prikopLego = Button(screen, 0, 0, 300, 80, "Lego shop")
+prikopLego = Button(screen, 0, 0, 300, 80, "Leg0 shop")
 prikopLego.Align("center", 350, 200)
 prikopZmrzlina = Button(screen, 0, 0, 300, 80, "Kruhák")
 prikopZmrzlina.Align("center", -350, 300)
@@ -361,7 +359,7 @@ spravneOdpovedi = 0
 
 gameOverBtn = Button(screen, 0, 0, 200, 100, "Zavřít hru", textSize=40)
 
-Mapa = Image(screen, 'images/mapa.png', 0, 0, 1)
+Mapa = Image(screen, 'images/Mapa_Final_Final_Final_fr_thisTime.drawio.png', 0, 0, 1)
 lastLevel = ""
 hasMapOpen = False
 pressingM = False
@@ -371,7 +369,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "Metro"
+player.gameState = "PredMyslbek"
 
 while running:
     
@@ -495,8 +493,12 @@ while running:
 
         case "Metro":
             metroText = Text(screen, 'metro', 50, 50,size=50)
-            metroText.Align("center")
+            metroText.Align("center", offsetY= -300)
             metroText.Draw()
+
+            metro = Image(screen, 'images/metro.png', 0, 0, 1)
+            metro.Align("center")
+            metro.Draw()
                 
             metroVaclav.isActive = True
             metroVaclav.Draw()
@@ -529,9 +531,13 @@ while running:
                 vaclavakBoss.Draw()
                 vaclavakMetro.Draw()
                 
-                vaclavakText = Text(screen, "text")
-                vaclavakText.Align("center", 0, -300)
+                vaclavakText = Text(screen, "Václavské náměstí")
+                vaclavakText.Align("center", -60, -300)
                 vaclavakText.Draw()
+
+                vaclavak = Image(screen, 'images/vaclavak.png', 0, 0, 1)
+                vaclavak.Align("center")
+                vaclavak.Draw()
                 
                 #input tlacitek
                 if event.type == pygame.MOUSEBUTTONDOWN:
@@ -642,9 +648,17 @@ while running:
                             FunnyMusic.play()
                 
             else:
-                popisSvVaclava = Text(screen, "popis sv Vaclava")
+                popisSvVaclava = Text(screen, 'svatý Vašek', size = 70)
                 popisSvVaclava.Align("center", offsetY=-300)
                 popisSvVaclava.Draw()
+
+                popis = Text(screen, 'Silný jako silnice.')
+                popis.Align("center", offsetY= -220)
+                popis.Draw()
+
+                popis = Text(screen, 'Kleptomaiac a těžký alkoholik.')
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -963,6 +977,10 @@ while running:
                 panskaKrizovatka.isActive = True
                 panskajindriska.isActive = True
                 MaturitaBtn.isActive = True
+
+                panska = Image(screen, 'images/panska.png', 0, 0, 1)
+                panska.Align("center", offsetY= 25)
+                panska.Draw()
                 
                 if(not player.isic):
                     MaturitaBtn.isClickable = False
@@ -982,9 +1000,13 @@ while running:
                         player.ChangeLevel("Maturita")
             
             else:
-                popisVaclavaku = Text(screen, "popis pansky")
+                popisVaclavaku = Text(screen, 'Panská', size = 70)
                 popisVaclavaku.Align("center", offsetY=-300)
                 popisVaclavaku.Draw()
+
+                popis = Text(screen, 'Panská tě změní.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1001,6 +1023,10 @@ while running:
                 republikaPalladium.isActive = True
                 republikaulicky.isActive = True
                 republikazmrzlina.isActive = True
+
+                republika = Image(screen, 'images/republika.png', 0, 0, 1)
+                republika.Align("center")
+                republika.Draw()
                 
                 republikaJohn.Draw()
                 republikaKotva.Draw()
@@ -1059,7 +1085,7 @@ while running:
             player.armor.update({"Petilitr":(10, 'images/petilitr.png', 0, 100, 0.5)})
             player.Draw()
             
-            johnText = Text(screen, "Přišel za tebou pohledný mládenec a dal ti 5000 bankovku. \nCítíš se jako bys měl imunitu proti lidem. (+10 armor)")
+            johnText = Text(screen, "Přišel jsi k pohlednému mládenci a on ti dal 5000 bankovku. \nCítíš se jako bys měl imunitu proti lidem. (+10 armor)")
             johnText.Align("center", 350, -300)
             johnText.Draw()
             
@@ -1145,9 +1171,17 @@ while running:
                             republikaKotva.isClickable = False
                 
             else:
-                popisVcely = Text(screen, "popis vcelky")
+                popisVcely = Text(screen, 'Kotevní včela', size = 70)
                 popisVcely.Align("center", offsetY=-300)
                 popisVcely.Draw()
+
+                popis = Text(screen, 'Z obchodního centra si včely udělaly úl.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, 'A nemají rádi špatné loupežníky.')
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1214,9 +1248,29 @@ while running:
                 
                 
             else:
-                popisPalladko = Text(screen, "popis Palladium, kde vidis stenlyho")
+                popisPalladko = Text(screen, 'Palladium (prodej kabátů)', size = 70)
                 popisPalladko.Align("center", offsetY=-300)
                 popisPalladko.Draw()
+
+                popis = Text(screen, '(n-1)d prvek, 10. skupina, 5. perioda')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s⁰ 4d¹⁰')
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
+
+                popis = Text(screen, 'Ušlechtilý, odolný, kujný a tažný kov, který je elektricky i tepelně středně dobře vodivý')
+                popis.Align("center", offsetY=-140)
+                popis.Draw()
+
+                popis = Text(screen, 'Obsah v zemské kůře činí přibližně 0,0075–0,01 ppm (mg/kg).')
+                popis.Align("center", offsetY=-100)
+                popis.Draw()
+
+                popis = Text(screen, 'velmi účinný katalyzátor')
+                popis.Align("center", offsetY=-60)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1226,12 +1280,15 @@ while running:
 
         case "Temneulicky":
             if(player.cont):
+                screen.fill("black")
                 ulickystupartska.isActive = True
                 ulickyKostel.isActive = True
                 ulickyMyslebek.isActive = True
                 ulickyRepublika.isActive = True
                 ulickyStaromak.isActive = True
                 ulickytemne.isActive = True
+
+                ulickystupartska.isClickable = player.stupka
 
                 ulickyKostel.Draw()
                 ulickyMyslebek.Draw()
@@ -1254,9 +1311,18 @@ while running:
                     if(HasClickedOnBtn(ulickytemne)):
                         player.ChangeLevel("Tenmnejsiulicky")
             else:
-                popisUlicek = Text(screen, "popis temny ulicky")
+                screen.fill("black")
+                popisUlicek = Text(screen, "Temné uličky", size = 70, color="white")
                 popisUlicek.Align("center", offsetY=-300)
                 popisUlicek.Draw()
+
+                popis = Text(screen, 'Sem bys nikdy nešel sam, ale z nějakého důvodu jsi tu.', color="white")
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, 'Dále tu už být nechceš, vyber si kam půjdeš dál.', color="white")
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1665,7 +1731,6 @@ while running:
                 orlojTalk.isActive = True
                 orlojAttack.isActive = True
                 orlojStaromak.isActive = True
-                orlojLore.isActive = True
 
                 orlojTalk.isClickable = player.stoMil
 
@@ -1697,14 +1762,11 @@ while running:
                         FunnyMusic.play()
                     if(HasClickedOnBtn(orlojPortal)):
                         player.ChangeLevel("Portal")
-                    if(HasClickedOnBtn(orlojLore)):
-                        player.ChangeLevel("Lore")
 
                 orlojTalk.Draw()
                 orlojAttack.Draw()
                 orlojStaromak.Draw()
                 orlojPortal.Draw()
-                orlojLore.Draw()
 
             else:
                 popisOrloj = Text(screen, "popis orloje")
@@ -1810,9 +1872,13 @@ while running:
 
         case "stupartska":
             if player.cont:
-                stupkaText = Text(screen, "jsi ve stuparstky, ale bohuzel jsou zavrene dvere", size = 50)
-                stupkaText.Align("center", 0, -150)
+                stupkaText = Text(screen, "jsi ve Štuparstký, ale bohužel jsou zavřené dveře", size = 50)
+                stupkaText.Align("center", 0, -300)
                 stupkaText.Draw()
+
+                stupka = Image(screen, 'images/stupka.png', 0, 0, 1)
+                stupka.Align("center")
+                stupka.Draw()
 
                 stupartskaUlicky.isActive = True
                 stupartskaUcebna.isActive = True
@@ -1829,9 +1895,13 @@ while running:
                         player.ChangeLevel("UcebnaSH")
             
             else:
-                popisStupka = Text(screen, "popis Stupky")
+                popisStupka = Text(screen, "Štuparstká", size= 70)
                 popisStupka.Align("center", offsetY=-300)
                 popisStupka.Draw()
+
+                popis = Text(screen, 'Pomodli se!')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1850,13 +1920,14 @@ while running:
 
             player.magickyPrach = False
             player.isic = True
+            player.stupka = False
 
             ucebnastupartska.isActive = True
             ucebnastupartska.Draw()
 
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if(HasClickedOnBtn(ucebnastupartska)):
-                    player.ChangeLevel("stupartska")
+                    player.ChangeLevel("Temneulicky")
 
         case "RepublikaZmrzlina":
             if(player.cont):
@@ -1884,9 +1955,25 @@ while running:
                         player.zlatak = False
                 
             else:
-                popisZmrzka = Text(screen, "popis republika zmrzka")
+                popisZmrzka = Text(screen, 'ZMRZLINA', size = 70)
                 popisZmrzka.Align("center", offsetY=-300)
                 popisZmrzka.Draw()
+
+                popis = Text(screen, 'WOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO', size = 50)
+                popis.Align("center", offsetY=-200)
+                popis.Draw()
+
+                popis = Text(screen, 'YEAH BABY!', size = 50)
+                popis.Align("center", offsetY=-140)
+                popis.Draw()
+
+                popis = Text(screen, "THAT'S WHAT I'VE BEEN WAITING FOR!", size = 50)
+                popis.Align("center", offsetY=-80)
+                popis.Draw()
+
+                moist = Image(screen, 'images/wooyeahbaby.png', 0, 0, 1)
+                moist.Align("center", -400, 200)
+                moist.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1901,6 +1988,10 @@ while running:
                 kruhacPrikop.isActive = True
                 kruhacBrana.isActive = True
                 kruhacZmrzlina.isActive = True
+
+                kruhac = Image(screen, 'images/kruhac.png', 0, 0, 1)
+                kruhac.Align("center")
+                kruhac.Draw()
                 
                 CNBtn.Draw()
                 kruhacPrikop.Draw()
@@ -1918,9 +2009,13 @@ while running:
                         player.ChangeLevel("RepublikaZmrzlina")
                 
             else:
-                popisPredCnb = Text(screen, "popis kruahce pred cnb")
+                popisPredCnb = Text(screen, "Kruháč", size = 70)
                 popisPredCnb.Align("center", offsetY=-300)
                 popisPredCnb.Draw()
+
+                popis = Text(screen, 'Až tě přestane bavit běhání do kola můžeš se vidat na cestu')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -2031,9 +2126,13 @@ while running:
                                 player.Align("center", -200, -50)
                 
             else:
-                popisCNB = Text(screen, "popis kruahce pred cnb")
+                popisCNB = Text(screen, 'Národní Banka', size = 70)
                 popisCNB.Align("center", offsetY=-300)
                 popisCNB.Draw()
+
+                popis = Text(screen, 'Dobré místo, ovládané špatnými lidmi.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -2046,7 +2145,7 @@ while running:
             if(player.cont):
                 if (prasnaTimer.failed):
                     
-                    prasnaFail = Text(screen, "Škoda nenašel jsi správný klíč.")
+                    prasnaFail = Text(screen, "Škoda, nenašel jsi správný klíč.")
                     prasnaFail.Align("center", 0, -250)
                     prasnaFail.Draw()
                     kruhacBrana.isClickable = False
@@ -2099,6 +2198,10 @@ while running:
                 prikopUlice.isActive = True
                 prikopLego.isActive = True
                 prikopZmrzlina.isActive = True
+
+                prikop = Image(screen, 'images/prikop.png', 0, 0, 1)
+                prikop.Align("center")
+                prikop.Draw()
                 
                 prikopCasino.Draw()
                 prikopUlice.Draw()
@@ -2117,9 +2220,13 @@ while running:
                         player.ChangeLevel("PredCNB")
                 
             else:
-                popisNaPrikopech = Text(screen, "popis na prikopech")
+                popisNaPrikopech = Text(screen, "Na Příkopech", size = 70)
                 popisNaPrikopech.Align("center", offsetY=-300)
                 popisNaPrikopech.Draw()
+
+                popis = Text(screen, 'Kde jsou ty příkopy?')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -2198,7 +2305,7 @@ while running:
                             player.ChangeLevel("NaPrikopech")
                 
             else:
-                popisCasina = Text(screen, "Vsaď si a toč :D", size = 50)
+                popisCasina = Text(screen, "Vsaď si a toč :D", size = 70)
                 popisCasina.Align("center", offsetY=-300)
                 popisCasina.Draw()
                 
@@ -2283,7 +2390,7 @@ while running:
                             krizovatkaLidl.isClickable = False
                 
             else:
-                popisKral = Text(screen, "Vejdeš do Lidlu a potkáš milého dědečka, ale něco se ti na něm nezdá...")
+                popisKral = Text(screen, "Vejdeš do Lidlu a potkáš milého dědečka, ale něco se ti na něm nezdá...", size = 37)
                 popisKral.Align("center", offsetY=-300)
                 popisKral.Draw()
                 
@@ -2300,6 +2407,10 @@ while running:
                 krizovatkaMyslbek.isActive = True
                 krizovatkaUlice.isActive = True
                 krizovatkaPanska.isActive = True
+
+                kriz = Image(screen, 'images/kriz.png', 0, 0, 1)
+                kriz.Align("center")
+                kriz.Draw()
                 
                 krizovatkaLidl.Draw()
                 krizovatkaMyslbek.Draw()
@@ -2318,9 +2429,13 @@ while running:
                             player.ChangeLevel("Panska")
             
             else:
-                popisPredMyslbek = Text(screen, "krizovatka pred myslbekem")
+                popisPredMyslbek = Text(screen, "Křižovatka před Myslbekem", size = 70)
                 popisPredMyslbek.Align("center", offsetY=-300)
                 popisPredMyslbek.Draw()
+
+                popis = Text(screen, 'Mysly zpátky, na to jak se rozdělily křížové výpravy.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -2480,7 +2595,7 @@ while running:
                         pomodlil = True
                         zautocilNaKneze = True
             else:
-                popisKostel = Text(screen, "Vejdeš do kostela a přijdeš za knězem, u kterého se můžes pomodlit.")
+                popisKostel = Text(screen, "Vejdeš do kostela a přijdeš za knězem, u kterého se můžes pomodlit.", size= 35)
                 popisKostel.Align("center", offsetY=-200)
                 popisKostel.Draw()
                 
@@ -2497,6 +2612,14 @@ while running:
                 velkaUciceNaPrikopech.isActive = True
                 velkaUciceLeva.isActive = True
                 velkaUcicePrava.isActive = True
+
+                popis = Text(screen, 'Vyber si jakou stranou ulice půjdeš')
+                popis.Align("center", offsetY=-300)
+                popis.Draw()
+
+                ulice = Image(screen, 'images/ulice.png', 0, 0, 1)
+                ulice.Align("center")
+                ulice.Draw()
                     
                 velkaUcicePredMyslbek.isClickable = not priselZNaPrikopech
                 velkaUciceNaPrikopech.isClickable = priselZNaPrikopech
@@ -2519,9 +2642,17 @@ while running:
                 
             
             else:
-                popisVelkeUlice = Text(screen, "popis VelkeUlice")
+                popisVelkeUlice = Text(screen, "Velká Ulice schovaná v mlze", size = 70)
                 popisVelkeUlice.Align("center", offsetY=-300)
                 popisVelkeUlice.Draw()
+
+                popis = Text(screen, 'Můžeš vyzkoušet tu mlhu krájet.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, 'Ale pozor uprostřed ulice je propast hluboká až do Afriky.')
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -2574,7 +2705,7 @@ while running:
                         
 
             else:
-                popisPrava = Text(screen, "popis Prava")
+                popisPrava = Text(screen, "Po dlouhé cestě vídíš v dáli siluetu", size = 70)
                 popisPrava.Align("center", offsetY=-300)
                 popisPrava.Draw()
                 
@@ -2634,7 +2765,7 @@ while running:
                     healBtn.isActive = False
                     escapeBtn.isActive = False
                     
-                    txt = Text(screen, 'Porazil jsi agresivního útočníka.', size=50)
+                    txt = Text(screen, 'Porazil jsi agresivního orangutana.', size=50)
                     txt.Align("center", 200, -100)
                     txt.Draw()
                     
@@ -2673,7 +2804,7 @@ while running:
                             FunnyMusic.play()
                             
             else:
-                popisLeva = Text(screen, "popis Leva")
+                popisLeva = Text(screen, "Po dlouhé cestě vídíš v dáli siluetu")
                 popisLeva.Align("center", offsetY=-300)
                 popisLeva.Draw()
                 
@@ -2759,9 +2890,17 @@ while running:
                             prikopLego.isClickable = False
                 
             else:
-                popislego = Text(screen, "popis lůegostoru")
+                popislego = Text(screen, "Leg0 store", size = 70)
                 popislego.Align("center", offsetY=-300)
                 popislego.Draw()
+
+                popis = Text(screen, 'Copyright jim sežral všechny nohy.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, 'A proto beznohý ritíř chce zabít všechny co příjdou do obchodu.')
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -3296,7 +3435,7 @@ while running:
                     player.ChangeLevel("Konec")
             
             else:
-                popisMaturita = Text(screen, "popis maturity")
+                popisMaturita = Text(screen, "Nadešel čas na to abys předvedl co ses naučil", size = 50)
                 popisMaturita.Align("center", offsetY=-300)
                 popisMaturita.Draw()
                 

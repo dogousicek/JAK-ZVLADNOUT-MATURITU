@@ -26,6 +26,7 @@ class Player:
         self.luck = 30
         
         self.isic = False
+        self.stupka = True
         self.magickyPrach = False
         self.petilitr = False
         self.kabat = False
