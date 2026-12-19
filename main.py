@@ -369,7 +369,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "Pariz"
+player.gameState = "title"
 
 while running:
     
