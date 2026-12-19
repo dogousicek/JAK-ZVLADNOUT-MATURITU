@@ -40,25 +40,25 @@ player = Player(screen, 'images/player.png', 100)
 player.Align("center", -200, -50)
 
 #definice bossu/enemaku
-svVaclav = Boss(screen, 50, 1.5, 'images/vasek.png', 0.6)
+svVaclav = Boss(screen, 100, 1.5, 'images/vasek.png', 0.6, 67)
 svVaclav.Align("center", 200, -50)
 
-vcela = Boss(screen, 50, 1.5, 'images/vcela.png', 0.6)
+vcela = Boss(screen, 50, 1.75, 'images/vcela.png', 0.6, 20)
 vcela.Align("center", 200, -50)
 
-banker = Boss(screen, 50, 1.5, 'images/banker.png', 0.6)
+banker = Boss(screen, 150, 1.25, 'images/banker.png', 0.6, 73)
 banker.Align("center", 400, -50)
 
-pirat = Boss(screen, 50, 1.5, 'images/pirat.png', 0.6)
+pirat = Boss(screen, 125, 2, 'images/pirat.png', 0.6, 40)
 pirat.Align("center", 200, -50)
 
-knight = Boss(screen, 50, 1.5, 'images/knightLeg0.png', 0.6)
+knight = Boss(screen, 200, 1.45, 'images/knightLeg0.png', 0.6, 69)
 knight.Align("center", 200, -50)
 
-slevovyKral = Boss(screen, 50, 1.5, 'images/kral.png', 0.6)
+slevovyKral = Boss(screen, 72, 0.8, 'images/kral.png', 0.6, 5)
 slevovyKral.Align("center", 200, -50)
 
-hugo = Boss(screen, 50, 1.5, 'images/hugo.png', 0.6)
+hugo = Boss(screen, 180, 1.8, 'images/hugo.png', 0.6, 90)
 hugo.Align("center", 200, -50)
 
 #obrazky
@@ -166,7 +166,7 @@ myslbekkrizovatka.Align("center", -200, 200)
 myslbekUlicky = Button(screen, 0, 0, 300, 80, "Temné uličky")
 myslbekUlicky.Align("center", 200, 200)
 
-ulickystupartska = Button(screen, 0, 0, 300, 80, "Štuparská")
+ulickystupartska = Button(screen, 0, 0, 300, 80, "Štupartská")
 ulickystupartska.Align("center", -350, 200)
 ulickyStaromak = Button(screen, 0, 0, 300, 80, "Staromák")
 ulickyStaromak.Align("center", 0, 200)
@@ -184,7 +184,7 @@ stupartskaUlicky.Align("center", 350, 200)
 stupartskaUcebna = Button(screen, 0, 0, 300, 80, "Učebna SH")
 stupartskaUcebna.Align("center", -350, 200)
 
-ucebnastupartska = Button(screen, 0, 0, 300, 80, "Štuparská")
+ucebnastupartska = Button(screen, 0, 0, 300, 80, "Ven")
 ucebnastupartska.Align("center", 0, 250)
 
 staromakOrloj = Button(screen, 0, 0, 300, 80, "Orloj")
@@ -201,12 +201,12 @@ orlojTalk.Align("center", -350, 200)
 orlojAttack = Button(screen, 0, 0, 300, 80, "Attack")
 orlojAttack.Align("center", 0, 200)
 orlojPortal = Button(screen, 0, 0, 300, 80, "Portal")
-orlojPortal.Align("center", 0, 300)
+orlojPortal.Align("center", -350, 300)
 orlojStaromak = Button(screen, 0, 0, 300, 80, "Staroměstské náměstí")
 orlojStaromak.Align("center", 350, 200)
 
 portalstupartska = Button(screen, 0, 0, 300, 80, "Učebna SH")
-portalstupartska.Align("center", 0, 250)
+portalstupartska.Align("leftDown")
 portalPanska = Button(screen, 0, 0, 300, 80, "Panská")
 portalPanska.Align("center", 0, 250)
 
@@ -327,10 +327,10 @@ dostalHpGentle = False
 priselZNaPrikopech = False
 gentleMan = Image(screen, 'images/gentleman.png', 0, 0, 0.5)
 gentleMan.Align("center", 400, -50)
-cernoBoss = Boss(screen, 50, 1.5, 'images/negros.png', 0.6)
+cernoBoss = Boss(screen, 64, 1.55, 'images/negros.png', 0.6, 50)
 cernoBoss.Align("center", 400, -50)
 
-maturita = Boss(screen, 50, 1.5, 'images/maturita.png', 0.5)
+maturita = Boss(screen, 500, 2.1, 'images/maturita.png', 0.5, 250)
 maturita.Align("center", 200, -50)
 podPul = False
 podCtvrt = False
@@ -369,7 +369,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "PredMyslbek"
+player.gameState = "title"
 
 while running:
     
@@ -444,7 +444,7 @@ while running:
             prologtext.Align("center", offsetY=-325)
             prologtext.Draw()
 
-            prologtext = Text(screen, 'Tak ses rozhodl že půjdeš do hospody U Nejmenovatelného Čaroděje se opít.', size=30)
+            prologtext = Text(screen, 'Tak ses rozhodl že půjdeš do hospody U Nepojmenovatelného Čaroděje se opít.', size=30)
             prologtext.Align("center", offsetY=-290)
             prologtext.Draw()
 
@@ -629,11 +629,11 @@ while running:
                     vaclavVyhraText2.Align("center", 200, 0)
                     vaclavVyhraText2.Draw()
                     
-                    vaclavVyhraText2 = Text(screen, '(+20 damage)')
+                    vaclavVyhraText2 = Text(screen, '(+3 damage)')
                     vaclavVyhraText2.Align("center", 200, 50)
                     vaclavVyhraText2.Draw()
                     
-                    player.dmgBuffs.update({"Pero z kopí sv. Vaška":(20, 'images/kopi.png', 60, 50, 0.5)})
+                    player.dmgBuffs.update({"Pero z kopí sv. Vaška":(3, 'images/kopi.png', 60, 50, 0.5)})
                     player.Align("center", -400)
                     player.Draw()
                     
@@ -673,7 +673,7 @@ while running:
                             +"Protože jsi ani nezaplatil za vstupa a chceš si vzít nějaký suvenýr,\n vezmeš si jeho stylovou helmu.\n (-5 příchozího damage)", 400, 200, size=25)
             muzeumText.Draw()
             
-            player.armor.update({"stylová helma":(-5, 'images/helma.png', -10, -95, 0.5)})
+            player.armor.update({"stylová helma":(5, 'images/helma.png', -10, -95, 0.5)})
             player.Align("center", -400)
             player.Draw()
             
@@ -1069,7 +1069,7 @@ while running:
                 popisRepublik.Align("center", offsetY= -100)
                 popisRepublik.Draw()
 
-                popisRepublik = Text(screen, 'ale megalomanskýcé plány nebyly realizovány.')
+                popisRepublik = Text(screen, 'ale megalomanické plány nebyly realizovány.')
                 popisRepublik.Align("center", offsetY = -60)
                 popisRepublik.Draw()
                 
@@ -1082,10 +1082,10 @@ while running:
 
         case "JohnRepublika":   
             #pridani 5000 aka zvyseni armoru o 10
-            player.armor.update({"Petilitr":(10, 'images/petilitr.png', 0, 100, 0.5)})
+            player.armor.update({"Petilitr":(0, 'images/petilitr.png', 0, 100, 0.5)})
             player.Draw()
             
-            johnText = Text(screen, "Přišel jsi k pohlednému mládenci a on ti dal 5000 bankovku. \nCítíš se jako bys měl imunitu proti lidem. (+10 armor)")
+            johnText = Text(screen, "Přišel jsi k pohlednému mládenci a on ti dal 5000 bankovku. \nCítíš se jako bys měl imunitu proti chudým lidem.")
             johnText.Align("center", 350, -300)
             johnText.Draw()
             
@@ -1151,12 +1151,12 @@ while running:
                     vaclavVyhraText2.Align("center", 200, 0)
                     vaclavVyhraText2.Draw()
                     
-                    vaclavVyhraText2 = Text(screen, '(+25 damage)')
+                    vaclavVyhraText2 = Text(screen, '(+8 damage)')
                     vaclavVyhraText2.Align("center", 200, 50)
                     vaclavVyhraText2.Draw()
                     
                     #pridani vcelky aka zvyseni dmg o 25
-                    player.dmgBuffs.update({"Kotva":(25, 'images/vcela.png', -150, 0, 0.2)})
+                    player.dmgBuffs.update({"Kotva":(8, 'images/vcela.png', -150, 0, 0.2)})
                     player.Align("center", -400)
                     player.Draw()
                     
@@ -1211,10 +1211,10 @@ while running:
                     if(HasClickedOnBtn(palladiumNakup)):
                         player.kabat = True
                         player.petilitr = False
-                        player.armor.update({"kabat":(30, 'images/kabat.png', -25, 50, 0.3)})
+                        player.armor.update({"kabat":(5, 'images/kabat.png', -25, 50, 0.3)})
                         player.healthBuffs.update({"palladium":(0, 'images/palladium.png', 10, 160, 0.5)})
                         player.armor.pop("Petilitr")
-                        player.maxHealth += 30  #zvyseni max hp
+                        player.maxHealth += 15  #zvyseni max hp
                         palladiumNakup.isClickable = False
                     if(HasClickedOnBtn(palladiumZpatky)):
                         player.ChangeLevel("Republika")
@@ -1234,7 +1234,7 @@ while running:
                     stenlyRec.Align("center", 0, -260)
                     stenlyRec.Draw()
                     
-                    armr = Text(screen, "(+30 armor, +30 maxHP)")
+                    armr = Text(screen, "(+5 armor, +15 maxHP)")
                     armr.Align("center", 0, -200)
                     armr.Draw()
                     
@@ -1332,10 +1332,10 @@ while running:
                         player.cont = True
 
         case "Tenmnejsiulicky":
-            player.healthBuffs.update({"Zlatak":(5, 'images/zlatak.png', 0, 100, 1)})
+            player.healthBuffs.update({"Zlatak":(0, 'images/zlatak.png', 0, 100, 1)})
             player.Draw()
 
-            ratText = Text(screen, "Potkal jsi Krysu a ukradl si jí zlaťáka \nCítíš se šťastnější (+5 HP)")
+            ratText = Text(screen, "Potkal jsi Krysu a ukradl si jí zlaťáka \nCítíš se šťastnější")
             ratText.Align("center", 350, -300)
             ratText.Draw()
 
@@ -1357,6 +1357,10 @@ while running:
                 staromakPariz.isActive = True
                 staromakFontana.isActive = True
                 staromakUlicky.isActive = True
+
+                staromak = Image(screen, 'images/staromak.png', 0, 0, 1)
+                staromak.Align("center")
+                staromak.Draw()
                 
                 staromakFontana.isClickable = pirat.isAlive
                 
@@ -1375,9 +1379,25 @@ while running:
                     if(HasClickedOnBtn(staromakUlicky)):
                         player.ChangeLevel("Temneulicky")
             else:
-                popisStaromak = Text(screen, "popis staromaku")
+                popisStaromak = Text(screen, "Staroměstské náměstí", size= 70)
                 popisStaromak.Align("center", offsetY=-300)
                 popisStaromak.Draw()
+
+                popis = Text(screen, 'Nejkrásnější náměstí v Evropě.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, 'Nejstarší a nejvýznamnější náměstí historické Prahy.')
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
+
+                popis = Text(screen, 'V dlažbě náměstí je vyznačeno místo popravy 27 českých pánů (1621) a pražský poledník.')
+                popis.Align("center", offsetY=-140)
+                popis.Draw()
+
+                popis = Text(screen, 'Nikomu to neříkej, ale pod náměstím je továrna na vládní ptačí drony, aby tě mohly špehovat.', size = 29)
+                popis.Align("center", offsetY=-100)
+                popis.Draw()
                             
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1472,6 +1492,7 @@ while running:
                             
                     case 10:
                         french3.play()
+                        french25.stop()
                         if(frenchTimer.failed):
                             iluze = 20
                         
@@ -1526,6 +1547,7 @@ while running:
 
                     case 20:
                         french4.play()
+                        french25.stop()
                         if(frenchTimer.failed):
                             iluze = 20
                         
@@ -1566,7 +1588,7 @@ while running:
                         odpoved.Align("center", offsetY = -300)
                         odpoved.Draw()
 
-                        odpovedi = Text(screen, "(Jako odměnu tě nechám si kousnout mé bagety)", size = 35)
+                        odpovedi = Text(screen, "(Jako odměnu tě nechám si kousnout mé bagety) (+10 heal hp)", size = 35)
                         odpovedi.Align("center", offsetY = -250)
                         odpovedi.Draw()
 
@@ -1657,11 +1679,11 @@ while running:
                     piratVyhraText2.Align("center", 200, 0)
                     piratVyhraText2.Draw()
                     
-                    piratVyhraText2 = Text(screen, '(+30 damage)')
+                    piratVyhraText2 = Text(screen, '(+7 damage)')
                     piratVyhraText2.Align("center", 200, 50)
                     piratVyhraText2.Draw()
                     
-                    player.dmgBuffs.update({"Inkoust":(20, 'images/napln.png', 60, 50, 0.5)})
+                    player.dmgBuffs.update({"Inkoust":(7, 'images/napln.png', 60, 50, 0.5)})
                     player.Align("center", -400)
                     player.Draw()
                     
@@ -1676,9 +1698,17 @@ while running:
                             FunnyMusic.play()
                 
             else:
-                popisFontany = Text(screen, "popis fontany")
+                popisFontany = Text(screen, "Fontána", size = 70)
                 popisFontany.Align("center", offsetY=-300)
                 popisFontany.Draw()
+
+                popis = Text(screen, 'Tato nádherná fontána má vodu z řeky Rýn i s tím bordelem co tam byl.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, 'Křest této fontány udělal Kapitán Jack Sparrow.')
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1751,6 +1781,11 @@ while running:
                     donateText2.Align("center", -100,-200)
                     donateText2.Draw()
 
+                else:
+                    talk = Text(screen, "Ẓ̴̲̞̜̫̖̜͍͍͠ͅd̴͓͕̫̮̞̰̖̩̾̽̆͂́̈́͛̈̊̏͜r̶̳͛̑̅a̸͔̠̺̥̩̼̩͎̪͖͂̈̋̅̉͑̊̃͋͘͘͘̕͝v̸̡̥̪̤̲͇̦̰̱͔͖̦̳̫̒̿̅͐̓͗̀͗͊̉̆̾̔̀̕í̵̧͍͉̖͔̪̞̗͔̻͕͉̭̄̈́̆̊͌m̷̧̤̫͐ ̵̡̢̨̡̛̛̙̖̖̞͇̩̱̻̰́͆̽̔̅̐̓̈̋ș̷̢̱̰̼͕͎͙͓͇̬͈̑͒̉͗͂̏̈́̈́͒̄̑͛̅̋̚͠t̵̯̖̯̆̃̓̈̿͊͒́̓ư̶̧̫̘̜̟͕̓̾͐̂̂͊̂̿̆̽̈̽̿͠d̶̢̨̛̲̰̰̖̼͖̉̂͌͛̀̈́̑͒́͂̈́͊̎̍͜͜͝ͅe̸̝͉͎͆͋̈́̓̑́͝ṇ̷̮̫̻̠̟̗̖͗̀̐̈́̇̽̾̑̅̂̆͝ţ̸̢̖̻͕͔͎̬͙͔̫̽́̉̋͑͊̔̂͆͛̽̀̃͘͜͝ͅͅe̷̡̖̭̹̗̻̘̹̯͈̳̙̠̿̽͆̊̌̄͑̈́́͆̂͛̀̎̀̕͜,̶̖̬̦̙̥͂̑̂ ̴̨̗̻̻̰̮̗̫̬̞̃̈́̄̂͒̽̿͌̀̎͂̈́́̓̚̚͜͝p̶̡̘̪̻̗͔̮̪͍̯̮͖͋̂̓̅̈́̕r̴̢̹̦̘͈̜̲̝͈͋̏͒̊̾͗̏̾͒͒̍͘ȭ̴̩̰̺͕̈̆̅̉̆̈́̀̕͜͠ç̸̝̬̌̂͋͛͋̇̎̇̉̑̑̉̐̍͛̏̕ ̵̢̢͕̠̖̯͍̞͔͔͓̘͖͓̅͒́̐̈ś̵̨͕͍̱͍͗̒̒̂̊̐̓̉̅̑͌̓̑͒͘̕i̵͎̮̟̗͈͛̏͑͛̀̍̚̚͘͠ ̵̢̨̨̤̱̜͎̰̫̜̝̼̦̌́͌̾͗̈͋͜͝ͅz̸̧̬̫̪͎̙̹͇̗̱͇̥͓͙͊̈͒͒̾̈́͗̆̉̍̒̑̕͘̕͜ă̷̝̳̟̆͐̈̍̿̓̾̍̏͐͛͛͐̈́͛̚ ̷̢̧̛͚̝̝̥̹̀̆̓̌̀̈́̀͋̏̈́̾͋̀̂̽͝m̵̨̧̤̖̫̪͚̜͖̦̥̞͒̅̈́̓̐̂͛̀̀̉̋̚͜͜n̴̤͖̯̘͍͓̳̙̭̒͌̃̍̒̄̑̊̋̔̀̕̕͜͠ơ̴̧̛̏́̓͆̍̆̇̋̆u̶̱͚͙̥͔͉̝̱̝̬͂̿̑͜ ̴̧̙̩̹̞̥̥͂̑̄̾̀̑͌̂̔̍͊̄͘͘͝p̸̙̙̰̘̟͚͔̦̓̈́̐͂́̚͝ř̵̞̭̖̻̣͙̌̇̓́̈́̊i̶̬̝̹͎̟͈̺̬̮͖͚̤̮̦͖͚̪͒̍̅̀̊̈́̎̏̕͘̚͠š̸̡̨̺̟͉̈́͛̀͗̊̄͊̀͌͜e̸͓̯̼͇̒̾́̽͜l̷͈̱̩͉̪̲͎͂͝?̶̡̡̥͖̪̱̪̺̖̥͔̮͕̈̓̑̑̾̅̈͝͝", size = 40, font = "Times New Roman")
+                    talk.Align("center", offsetY = -300)
+                    talk.Draw()
+
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if(HasClickedOnBtn(orlojTalk)):
                         player.sigil = True
@@ -1769,9 +1804,21 @@ while running:
                 orlojPortal.Draw()
 
             else:
-                popisOrloj = Text(screen, "popis orloje")
+                popisOrloj = Text(screen, "Orloj", size = 70)
                 popisOrloj.Align("center", offsetY=-300)
                 popisOrloj.Draw()
+
+                popis = Text(screen, 'Z astronomických hodin si Nepojmenovatelný Čaroděj udělal magickou věž')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
+
+                popis = Text(screen, 'Rada od Game Creatora', color="red")
+                popis.Align("center", offsetY=-180)
+                popis.Draw()
+
+                popis = Text(screen, 'Nesnaž se bojovat s čarodějem který vytvořil tuto stranu Prahy')
+                popis.Align("center", offsetY=-140)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1814,12 +1861,13 @@ while running:
                 p3.Draw()
 
                 portalstupartska.isActive = True
-                portalstupartska.Draw()
 
                 if (player.isic == True):
                     portalstupartska.isActive = False
                     portalPanska.isActive = True
                     portalPanska.Draw()
+
+                portalstupartska.Draw()
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if(HasClickedOnBtn(portalstupartska)):
@@ -1831,9 +1879,13 @@ while running:
                         WizBackground.stop()
                         FunnyMusic.play()
             else:
-                popisCNB = Text(screen, "popis Portalu")
+                popisCNB = Text(screen, "Portal", size = 70)
                 popisCNB.Align("center", offsetY=-300)
                 popisCNB.Draw()
+
+                popis = Text(screen, 'Gabe si zaslouží novou jachtu.')
+                popis.Align("center", offsetY=-220)
+                popis.Draw()
                 
                 continueBtn.isActive = True
                 continueBtn.Draw()
@@ -1936,6 +1988,10 @@ while running:
                 zmzlinaRepublika.isActive = True
                 
                 zmrzlinashop.isClickable = player.zlatak
+
+                text = Text(screen, "Kup si zmrzlinu, pouze 1 zlaťák (+ 10 max hp)", size = 40)
+                text.Align("center", offsetY = -300)
+                text.Draw()
                 
                 player.Draw()
                 zmrzlinovyStanek.Draw()
@@ -1950,7 +2006,8 @@ while running:
                     if(HasClickedOnBtn(zmrzlinakruhac)):
                         player.ChangeLevel("PredCNB")
                     if(HasClickedOnBtn(zmrzlinashop)):
-                        player.healthBuffs.update({"zmrzlina":(10, 'images/zmrzlina.png', -15, 43, 0.5)})
+                        player.healthBuffs.update({"zmrzlina":(0, 'images/zmrzlina.png', -15, 43, 0.5)})
+                        player.maxHealth += 10
                         player.healthBuffs.pop("Zlatak")
                         player.zlatak = False
                 
@@ -2056,6 +2113,15 @@ while running:
                         koupeText.size = 30
                         koupeText.Align("center", offsetY = -250)
                         koupeText.Draw()
+
+                    else:
+                        talk = Text(screen, "Chceš si půjčit?", size = 40)
+                        talk.Align("center", offsetY= -300)
+                        talk.Draw()
+
+                        talk = Text(screen, "(*úrok od 33%)", size = 13)
+                        talk.Align("center", 200, -290)
+                        talk.Draw()
                     
                     if event.type == pygame.MOUSEBUTTONDOWN:
                         if(HasClickedOnBtn(bankaFight)):
@@ -2408,6 +2474,8 @@ while running:
                 krizovatkaUlice.isActive = True
                 krizovatkaPanska.isActive = True
 
+                krizovatkaLidl.isClickable = slevovyKral.isAlive
+
                 kriz = Image(screen, 'images/kriz.png', 0, 0, 1)
                 kriz.Align("center")
                 kriz.Draw()
@@ -2496,7 +2564,7 @@ while running:
                     txt.Align("center", 200, -100)
                     txt.Draw()
                     
-                    txt = Text(screen, 'Dostáváš +30 max HP.', size=35)
+                    txt = Text(screen, 'Dostáváš +20 max HP.', size=35)
                     txt.Align("center", 200, 0)
                     txt.Draw()
                     
@@ -2518,15 +2586,13 @@ while running:
                             player.Align("center", -200, -50)
                             JapaneseBossMusic.stop()
                             FunnyMusic.play()
-                            krizovatkaLidl.isClickable = False
-                            player.maxHealth += 30
+                            player.maxHealth += 20
                             
                         if(HasClickedOnBtn(myslbekUlicky)):
                             player.ChangeLevel("Temneulicky")
                             player.Align("center", -200, -50)
                             JapaneseBossMusic.stop()
                             FunnyMusic.play()
-                            krizovatkaLidl.isClickable = False
                             player.maxHealth += 30
                 
             else:
@@ -2670,7 +2736,7 @@ while running:
                         gentleText.Align("center", offsetY=-300)
                         gentleText.Draw()
                         
-                        gentleText.text = "(+10 max HP)"
+                        gentleText.text = "(+5 max HP)"
                         gentleText.Align("center", offsetY=-250)
                         gentleText.Draw()
                         
@@ -2694,13 +2760,13 @@ while running:
                         if(HasClickedOnBtn(velkaUcicePredMyslbek)):
                             player.ChangeLevel("PredMyslbek")
                             if(not dostalHpGentle):
-                                player.maxHealth += 10
+                                player.maxHealth += 5
                                 dostalHpGentle = True
                             
                         if(HasClickedOnBtn(velkaUciceNaPrikopech)):
                             player.ChangeLevel("NaPrikopech")
                             if(not dostalHpGentle):
-                                player.maxHealth += 10
+                                player.maxHealth += 5
                                 dostalHpGentle = True
                         
 
@@ -2773,7 +2839,7 @@ while running:
                     txt.Align("center", 200, 0)
                     txt.Draw()
                     
-                    txt = Text(screen, '(+10 max hp, zabil jsi krvelačnou bestii)')
+                    txt = Text(screen, '(+6.9 max hp, zabil jsi krvelačnou bestii)')
                     txt.Align("center", 200, 50)
                     txt.Draw()
                     
@@ -2788,7 +2854,7 @@ while running:
                     velkaUciceNaPrikopech.Draw()
                     
                     if(not cernoBoss.gaveReward):
-                        player.maxHealth += 10
+                        player.maxHealth += 6.9
                         cernoBoss.gaveReward = True
                     
                     if event.type == pygame.MOUSEBUTTONDOWN:
@@ -2804,7 +2870,7 @@ while running:
                             FunnyMusic.play()
                             
             else:
-                popisLeva = Text(screen, "Po dlouhé cestě vídíš v dáli siluetu")
+                popisLeva = Text(screen, "Po dlouhé cestě vídíš v dáli siluetu", size = 70)
                 popisLeva.Align("center", offsetY=-300)
                 popisLeva.Draw()
                 
@@ -2862,19 +2928,23 @@ while running:
                     healBtn.isActive = False
                     escapeBtn.isActive = False
                     
-                    txt = Text(screen, 'Porazil jsi Lego Rytíře! (nejsme sponzorovaní)', size=40)
+                    txt = Text(screen, 'Porazil jsi beznohého Rytíře!', size=40)
                     txt.Align("center", 200, -100)
+                    txt.Draw()
+
+                    txt = Text(screen, '(nejsme sponzorovaní)', size=40)
+                    txt.Align("center", 200, -50)
                     txt.Draw()
                     
                     txt = Text(screen, 'Dostáváš část rytířova armoru.', size=40)
                     txt.Align("center", 200, 0)
                     txt.Draw()
                     
-                    txt = Text(screen, '(-10 příchozího damage)')
+                    txt = Text(screen, '(-5 příchozího damage)')
                     txt.Align("center", 200, 50)
                     txt.Draw()
                     
-                    player.dmgBuffs.update({"KnightThing":(20, 'images/legoarmor.png', 0, 35, 0.4)})
+                    player.armor.update({"KnightThing":(5, 'images/legoarmor.png', 0, 35, 0.4)})
                     player.Align("center", -400)
                     player.Draw()
                     
@@ -2913,7 +2983,7 @@ while running:
             FunnyMusic.stop()
             Halloween.play()
             if player.cont:
-                if(maturita.health > (0.5 * maturita.maxHealth)):
+                if(maturita.health > 250):
                     player.Draw()
                     maturita.Draw()
                     attackBtn.isActive = True
@@ -2942,7 +3012,7 @@ while running:
                         healBtn.clicked = False
                         escapeBtn.clicked = False
                         
-                elif(maturita.health < (0.5 * maturita.maxHealth) and maturita.health > (0.2 * maturita.maxHealth)):
+                elif(maturita.health < 250 and maturita.health > 100):
                     attackBtn.isActive = False
                     healBtn.isActive = False
                     escapeBtn.isActive = False
@@ -3159,7 +3229,7 @@ while running:
                             zpetBtn.Draw()
                             if event.type == pygame.MOUSEBUTTONDOWN:
                                 if(HasClickedOnBtn(zpetBtn, changeClicked=True)):
-                                    maturita.health = 0.2 * maturita.maxHealth
+                                    maturita.health = 100
                                     TimerMat.Reset()
                                     
                             if event.type == pygame.MOUSEBUTTONUP:
@@ -3176,14 +3246,14 @@ while running:
                             zpetBtn.Draw()
                             if event.type == pygame.MOUSEBUTTONDOWN:
                                 if(HasClickedOnBtn(zpetBtn, changeClicked=True)):
-                                    maturita.health = 0.2 * maturita.maxHealth
+                                    maturita.health = 100
                                     TimerMat.Reset()
                                     
                             if event.type == pygame.MOUSEBUTTONUP:
                                 if(zpetBtn.clicked):
                                     zpetBtn.clicked = False
                                 
-                elif(maturita.health > (0.1 * maturita.maxHealth)):
+                elif(maturita.health > 50 and maturita.health <= 100):
                     if(podCtvrt):
                         match(otazka):
                             case 0: 
@@ -3364,7 +3434,7 @@ while running:
                                         
                                 if event.type == pygame.MOUSEBUTTONUP:
                                     if(zpetBtn.clicked):
-                                        maturita.health = 0.09 * maturita.maxHealth
+                                        maturita.health = 49
                                         zpetBtn.clicked = False
                                     
                             case 2.5:
@@ -3381,11 +3451,11 @@ while running:
                                         
                                 if event.type == pygame.MOUSEBUTTONUP:
                                     if(zpetBtn.clicked):
-                                        maturita.health = 0.09 * maturita.maxHealth
+                                        maturita.health = 49
                                         spravneOdpovedi += 1
                                     zpetBtn.clicked = False
                     else:
-                        popisQuickTime = Text(screen, "popis QucikTime")
+                        popisQuickTime = Text(screen, "Tak teď trošku zrychlíme.")
                         popisQuickTime.Align("center", offsetY=-300)
                         popisQuickTime.Draw()
                         
