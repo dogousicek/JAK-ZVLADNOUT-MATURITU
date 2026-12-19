@@ -334,12 +334,12 @@ maturita = Boss(screen, 500, 2.1, 'images/maturita.png', 0.5, 250)
 maturita.Align("center", 200, -50)
 podPul = False
 podCtvrt = False
-quickTimeMat = Button(screen, getRandomNumWithSpace(100, 1180, 420, 800), getRandomNumWithSpace(250, 700, 470, 600), 50, 50, "", textSize=15)
-wrongTimeMat = Button(screen, getRandomNumWithSpace(100, 1180, 420, 800), getRandomNumWithSpace(250, 700, 470, 600), 50, 50, "", textSize=15)
-Quick2x = getRandomNumWithSpace(100, 1180, 420, 800)
-Wrong2x = getRandomNumWithSpace(100, 1180, 420, 800)
-Quick3x = getRandomNumWithSpace(100, 1180, 420, 800)
-Wrong3x = getRandomNumWithSpace(100, 1180, 420, 800)
+quickTimeMat = Button(screen, getRandomNumWithSpace(100, 1180, 420, 720), getRandomNumWithSpace(250, 700, 470, 600), 50, 50, "", textSize=15)
+wrongTimeMat = Button(screen, getRandomNumWithSpace(100, 1180, 420, 720), getRandomNumWithSpace(250, 700, 470, 600), 50, 50, "", textSize=15)
+Quick2x = getRandomNumWithSpace(100, 1180, 420, 720)
+Wrong2x = getRandomNumWithSpace(100, 1180, 420, 720)
+Quick3x = getRandomNumWithSpace(100, 1180, 420, 720)
+Wrong3x = getRandomNumWithSpace(100, 1180, 420, 720)
 
 Quick2y = getRandomNumWithSpace(250, 700, 470, 600)
 Wrong2y = getRandomNumWithSpace(250, 700, 470, 600)
@@ -369,7 +369,7 @@ iluze = 1
 isic = False
 french = 1
 
-player.gameState = "title"
+player.gameState = "Pariz"
 
 while running:
     
@@ -1588,22 +1588,24 @@ while running:
                         odpoved.Align("center", offsetY = -300)
                         odpoved.Draw()
 
-                        odpovedi = Text(screen, "(Jako odměnu tě nechám si kousnout mé bagety) (+10 heal hp)", size = 35)
+                        odpovedi = Text(screen, "(Jako odměnu tě nechám si kousnout mé bagety) (+10 max hp)", size = 35)
                         odpovedi.Align("center", offsetY = -250)
                         odpovedi.Draw()
 
-                        player.healthBuffs.update({"Bageta":(+10, 'images/bageta.png', -40, 100, 0.3)})
-
                         zpetBtn.isActive = True
                         zpetBtn.Draw()
+                        
                         if event.type == pygame.MOUSEBUTTONDOWN:
                             if(HasClickedOnBtn(zpetBtn, changeClicked=True)):
                                 player.ChangeLevel("Staromak")
                                 player.Align("center", -200, -50)
                                 staromakPariz.isClickable = False
                                 zpetBtn.clicked = False
+                                player.maxHealth += 10
                                 FrenchMusic.stop()
                                 FunnyMusic.play()
+                                otazka = 0
+                                french = 0
                                 
                         if event.type == pygame.MOUSEBUTTONUP:
                             zpetBtn.clicked = False
@@ -2982,7 +2984,10 @@ while running:
         case "Maturita":
             FunnyMusic.stop()
             Halloween.play()
+            print(maturita.health)
+            
             if player.cont:
+                
                 if(maturita.health > 250):
                     player.Draw()
                     maturita.Draw()
@@ -3012,11 +3017,12 @@ while running:
                         healBtn.clicked = False
                         escapeBtn.clicked = False
                         
-                elif(maturita.health < 250 and maturita.health > 100):
                     attackBtn.isActive = False
                     healBtn.isActive = False
                     escapeBtn.isActive = False
                     
+                elif(maturita.health < 250 and maturita.health > 100):
+                    print(otazka)
                     match(otazka):
                         case 0:
                             hadankaMaturita = Text(screen, "Kolik bitů se vejde do 1 bajtu?")
@@ -3252,8 +3258,11 @@ while running:
                             if event.type == pygame.MOUSEBUTTONUP:
                                 if(zpetBtn.clicked):
                                     zpetBtn.clicked = False
-                                
-                elif(maturita.health > 50 and maturita.health <= 100):
+                        
+                        case _:
+                            print("DOWAO DNMAWI AWN OAWNOI DBNAWU DUB AWIUBE")
+                        
+                elif(maturita.health > 50):
                     if(podCtvrt):
                         match(otazka):
                             case 0: 
